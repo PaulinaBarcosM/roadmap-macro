@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roadmap CPCE - Colegio de Graduados C.E.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      .progress-bar {
+        transition: width 0.3s ease-in-out;
+      }
+      .milestone-card {
+        transition: all 0.3s ease-in-out;
+      }
+      .milestone-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      }
+      .week-item {
+        transition: all 0.2s ease-in-out;
+      }
+      .week-item:hover {
+        background-color: #f8fafc;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen font-sans"
+  >
+    <div class="container mx-auto px-4 py-8">
+      <!-- Header -->
+      <div class="text-center mb-8">
+        <h1 class="text-4xl font-bold text-gray-800 mb-2">
+          Roadmap de Seguimiento
+        </h1>
+        <h2 class="text-2xl text-indigo-600 mb-4">
+          CPCE & Colegio de Graduados C.E.
+        </h2>
+        <div class="bg-white rounded-lg shadow-md p-4 inline-block">
+          <p class="text-gray-600">Período: Agosto 2025</p>
+          <p class="text-sm text-gray-500">Actualización semanal de avances</p>
+        </div>
+      </div>
+
+      <!-- Progress Overview -->
+      <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+        <h3 class="text-xl font-semibold text-gray-800 mb-4">
+          Progreso General
+        </h3>
+        <div class="bg-gray-200 rounded-full h-4 mb-2">
+          <div
+            id="overall-progress"
+            class="progress-bar bg-gradient-to-r from-green-400 to-green-600 h-4 rounded-full"
+            style="width: 0%"
+          ></div>
+        </div>
+        <p class="text-sm text-gray-600">
+          <span id="progress-text">0% completado</span> -
+          <span id="days-remaining">Días restantes: calculando...</span>
+        </p>
+      </div>
+
+      <!-- Milestones -->
+      <div class="grid md:grid-cols-3 gap-6 mb-8">
+        <!-- Milestone 1: Propuesta NCL -->
+        <div class="milestone-card bg-white rounded-xl shadow-lg p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-semibold text-gray-800">
+              Envío Propuesta NCL
+            </h3>
+            <span
+              class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium"
+            >
+              07/08/2025
+            </span>
+          </div>
+          <div class="mb-4">
+            <div class="bg-gray-200 rounded-full h-3">
+              <div
+                id="milestone1-progress"
+                class="progress-bar bg-gradient-to-r from-blue-400 to-blue-600 h-3 rounded-full"
+                style="width: 0%"
+              ></div>
+            </div>
+            <p class="text-sm text-gray-600 mt-1">
+              <span id="milestone1-text">0% completado</span>
+            </p>
+          </div>
+          <div class="space-y-2">
+            <label class="flex items-center">
+              <input
+                type="checkbox"
+                class="milestone-checkbox mr-2 text-blue-600"
+                data-milestone="1"
+              />
+              <span class="text-sm text-gray-700"
+                >Preparación de documentación</span
+              >
+            </label>
+            <label class="flex items-center">
+              <input
+                type="checkbox"
+                class="milestone-checkbox mr-2 text-blue-600"
+                data-milestone="1"
+              />
+              <span class="text-sm text-gray-700">Envío oficial</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Milestone 2: Débito Automático -->
+        <div class="milestone-card bg-white rounded-xl shadow-lg p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-semibold text-gray-800">
+              Alta Débito Automático
+            </h3>
+            <span
+              class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium"
+            >
+              13/08/2025
+            </span>
+          </div>
+          <div class="mb-4">
+            <div class="bg-gray-200 rounded-full h-3">
+              <div
+                id="milestone2-progress"
+                class="progress-bar bg-gradient-to-r from-green-400 to-green-600 h-3 rounded-full"
+                style="width: 0%"
+              ></div>
+            </div>
+            <p class="text-sm text-gray-600 mt-1">
+              <span id="milestone2-text">0% completado</span>
+            </p>
+          </div>
+          <div class="space-y-2">
+            <label class="flex items-center">
+              <input
+                type="checkbox"
+                class="milestone-checkbox mr-2 text-green-600"
+                data-milestone="2"
+              />
+              <span class="text-sm text-gray-700">Alta D.A. en CRM</span>
+            </label>
+            <label class="flex items-center">
+              <input
+                type="checkbox"
+                class="milestone-checkbox mr-2 text-green-600"
+                data-milestone="2"
+              />
+              <span class="text-sm text-gray-700"
+                >Comprobación mail bienvenida enviado al consejo</span
+              >
+            </label>
+            <label class="flex items-center">
+              <input
+                type="checkbox"
+                class="milestone-checkbox mr-2 text-green-600"
+                data-milestone="2"
+              />
+              <span class="text-sm text-gray-700"
+                >Realización de prueba por parte del consejo</span
+              >
+            </label>
+          </div>
+        </div>
+
+        <!-- Milestone 3: Convenio Plan Sueldo -->
+        <div class="milestone-card bg-white rounded-xl shadow-lg p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-semibold text-gray-800">
+              Convenio Plan Sueldo
+            </h3>
+            <span
+              class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm font-medium"
+            >
+              Agosto 2025
+            </span>
+          </div>
+          <div class="mb-4">
+            <div class="bg-gray-200 rounded-full h-3">
+              <div
+                id="milestone3-progress"
+                class="progress-bar bg-gradient-to-r from-purple-400 to-purple-600 h-3 rounded-full"
+                style="width: 0%"
+              ></div>
+            </div>
+            <p class="text-sm text-gray-600 mt-1">
+              <span id="milestone3-text">0% completado</span>
+            </p>
+          </div>
+          <div class="space-y-2">
+            <label class="flex items-center">
+              <input
+                type="checkbox"
+                class="milestone-checkbox mr-2 text-purple-600"
+                data-milestone="3"
+              />
+              <span class="text-sm text-gray-700"
+                >Dar de alta convenio sueldo CPCE</span
+              >
+            </label>
+            <label class="flex items-center">
+              <input
+                type="checkbox"
+                class="milestone-checkbox mr-2 text-purple-600"
+                data-milestone="3"
+              />
+              <span class="text-sm text-gray-700"
+                >Recalificar el convenio del Colegio de Graduados C.E
+                (calificado como "C")</span
+              >
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weekly Tracking -->
+      <div class="bg-white rounded-xl shadow-lg p-6">
+        <h3 class="text-xl font-semibold text-gray-800 mb-6">
+          Seguimiento Semanal - Agosto 2025
+        </h3>
+
+        <div class="grid gap-4">
+          <!-- Week 1 -->
+          <div class="week-item border border-gray-200 rounded-lg p-4">
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="font-semibold text-gray-800">
+                Semana 1 (01-07 Agosto)
+              </h4>
+              <button
+                onclick="toggleWeekDetails(1)"
+                class="text-indigo-600 hover:text-indigo-800 text-sm font-medium"
+              >
+                Ver detalles ▼
+              </button>
+            </div>
+            <div id="week1-details" class="hidden space-y-3">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1"
+                  >Avances realizados:</label
+                >
+                <textarea
+                  id="week1-progress"
+                  class="w-full p-2 border border-gray-300 rounded-md text-sm"
+                  rows="2"
+                  placeholder="Describe los avances de esta semana..."
+                ></textarea>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1"
+                  >Obstáculos encontrados:</label
+                >
+                <textarea
+                  id="week1-obstacles"
+                  class="w-full p-2 border border-gray-300 rounded-md text-sm"
+                  rows="2"
+                  placeholder="Describe cualquier obstáculo o desafío..."
+                ></textarea>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1"
+                  >Próximos pasos:</label
+                >
+                <textarea
+                  id="week1-next"
+                  class="w-full p-2 border border-gray-300 rounded-md text-sm"
+                  rows="2"
+                  placeholder="Define las acciones para la próxima semana..."
+                ></textarea>
+              </div>
+              <button
+                onclick="saveWeekData(1)"
+                class="bg-indigo-600 text-white px-4 py-2 rounded-md text-sm hover:bg-indigo-700 transition-colors"
+              >
+                Guardar Avances
+              </button>
+            </div>
+          </div>
+
+          <!-- Week 2 -->
+          <div class="week-item border border-gray-200 rounded-lg p-4">
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="font-semibold text-gray-800">
+                Semana 2 (08-14 Agosto)
+              </h4>
+              <button
+                onclick="toggleWeekDetails(2)"
+                class="text-indigo-600 hover:text-indigo-800 text-sm font-medium"
+              >
+                Ver detalles ▼
+              </button>
+            </div>
+            <div id="week2-details" class="hidden space-y-3">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1"
+                  >Avances realizados:</label
+                >
+                <textarea
+                  id="week2-progress"
+                  class="w-full p-2 border border-gray-300 rounded-md text-sm"
+                  rows="2"
+                  placeholder="Describe los avances de esta semana..."
+                ></textarea>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1"
+                  >Obstáculos encontrados:</label
+                >
+                <textarea
+                  id="week2-obstacles"
+                  class="w-full p-2 border border-gray-300 rounded-md text-sm"
+                  rows="2"
+                  placeholder="Describe cualquier obstáculo o desafío..."
+                ></textarea>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1"
+                  >Próximos pasos:</label
+                >
+                <textarea
+                  id="week2-next"
+                  class="w-full p-2 border border-gray-300 rounded-md text-sm"
+                  rows="2"
+                  placeholder="Define las acciones para la próxima semana..."
+                ></textarea>
+              </div>
+              <button
+                onclick="saveWeekData(2)"
+                class="bg-indigo-600 text-white px-4 py-2 rounded-md text-sm hover:bg-indigo-700 transition-colors"
+              >
+                Guardar Avances
+              </button>
+            </div>
+          </div>
+
+          <!-- Week 3 -->
+          <div class="week-item border border-gray-200 rounded-lg p-4">
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="font-semibold text-gray-800">
+                Semana 3 (15-21 Agosto)
+              </h4>
+              <button
+                onclick="toggleWeekDetails(3)"
+                class="text-indigo-600 hover:text-indigo-800 text-sm font-medium"
+              >
+                Ver detalles ▼
+              </button>
+            </div>
+            <div id="week3-details" class="hidden space-y-3">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1"
+                  >Avances realizados:</label
+                >
+                <textarea
+                  id="week3-progress"
+                  class="w-full p-2 border border-gray-300 rounded-md text-sm"
+                  rows="2"
+                  placeholder="Describe los avances de esta semana..."
+                ></textarea>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1"
+                  >Obstáculos encontrados:</label
+                >
+                <textarea
+                  id="week3-obstacles"
+                  class="w-full p-2 border border-gray-300 rounded-md text-sm"
+                  rows="2"
+                  placeholder="Describe cualquier obstáculo o desafío..."
+                ></textarea>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1"
+                  >Próximos pasos:</label
+                >
+                <textarea
+                  id="week3-next"
+                  class="w-full p-2 border border-gray-300 rounded-md text-sm"
+                  rows="2"
+                  placeholder="Define las acciones para la próxima semana..."
+                ></textarea>
+              </div>
+              <button
+                onclick="saveWeekData(3)"
+                class="bg-indigo-600 text-white px-4 py-2 rounded-md text-sm hover:bg-indigo-700 transition-colors"
+              >
+                Guardar Avances
+              </button>
+            </div>
+          </div>
+
+          <!-- Week 4 -->
+          <div class="week-item border border-gray-200 rounded-lg p-4">
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="font-semibold text-gray-800">
+                Semana 4 (22-31 Agosto)
+              </h4>
+              <button
+                onclick="toggleWeekDetails(4)"
+                class="text-indigo-600 hover:text-indigo-800 text-sm font-medium"
+              >
+                Ver detalles ▼
+              </button>
+            </div>
+            <div id="week4-details" class="hidden space-y-3">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1"
+                  >Avances realizados:</label
+                >
+                <textarea
+                  id="week4-progress"
+                  class="w-full p-2 border border-gray-300 rounded-md text-sm"
+                  rows="2"
+                  placeholder="Describe los avances de esta semana..."
+                ></textarea>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1"
+                  >Obstáculos encontrados:</label
+                >
+                <textarea
+                  id="week4-obstacles"
+                  class="w-full p-2 border border-gray-300 rounded-md text-sm"
+                  rows="2"
+                  placeholder="Describe cualquier obstáculo o desafío..."
+                ></textarea>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1"
+                  >Próximos pasos:</label
+                >
+                <textarea
+                  id="week4-next"
+                  class="w-full p-2 border border-gray-300 rounded-md text-sm"
+                  rows="2"
+                  placeholder="Define las acciones para la próxima semana..."
+                ></textarea>
+              </div>
+              <button
+                onclick="saveWeekData(4)"
+                class="bg-indigo-600 text-white px-4 py-2 rounded-md text-sm hover:bg-indigo-700 transition-colors"
+              >
+                Guardar Avances
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Export/Summary Section -->
+      <div class="mt-8 text-center">
+        <button
+          onclick="generateSummary()"
+          class="bg-gradient-to-r from-purple-600 to-purple-700 text-white px-6 py-3 rounded-lg font-semibold hover:from-purple-700 hover:to-purple-800 transition-all shadow-lg"
+        >
+          Generar Resumen del Progreso
+        </button>
+      </div>
+
+      <!-- Summary Modal -->
+      <div
+        id="summary-modal"
+        class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50"
+      >
+        <div
+          class="bg-white rounded-xl p-6 max-w-2xl w-full mx-4 max-h-96 overflow-y-auto"
+        >
+          <div class="flex justify-between items-center mb-4">
+            <h3 class="text-xl font-semibold text-gray-800">
+              Resumen del Progreso
+            </h3>
+            <button
+              onclick="closeSummary()"
+              class="text-gray-500 hover:text-gray-700 text-2xl"
+            >
+              &times;
+            </button>
+          </div>
+          <div id="summary-content" class="space-y-4">
+            <!-- Summary content will be generated here -->
+          </div>
+          <div class="mt-6 text-center">
+            <button
+              onclick="copySummary()"
+              class="bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 transition-colors mr-2"
+            >
+              Copiar al Portapapeles
+            </button>
+            <button
+              onclick="closeSummary()"
+              class="bg-gray-300 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-400 transition-colors"
+            >
+              Cerrar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Initialize data storage
+      let weeklyData = {};
+      let milestoneProgress = { 1: 0, 2: 0 };
+
+      // Calculate days remaining
+      function calculateDaysRemaining() {
+        const targetDate = new Date("2025-08-08");
+        const today = new Date();
+        const diffTime = targetDate - today;
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        return diffDays;
+      }
+
+      // Update progress displays
+      function updateProgress() {
+        const milestone1Tasks = document.querySelectorAll(
+          '[data-milestone="1"]'
+        );
+        const milestone2Tasks = document.querySelectorAll(
+          '[data-milestone="2"]'
+        );
+        const milestone3Tasks = document.querySelectorAll(
+          '[data-milestone="3"]'
+        );
+
+        let milestone1Complete = 0;
+        let milestone2Complete = 0;
+        let milestone3Complete = 0;
+
+        milestone1Tasks.forEach((task) => {
+          if (task.checked) milestone1Complete++;
+        });
+
+        milestone2Tasks.forEach((task) => {
+          if (task.checked) milestone2Complete++;
+        });
+
+        milestone3Tasks.forEach((task) => {
+          if (task.checked) milestone3Complete++;
+        });
+
+        const milestone1Percent =
+          (milestone1Complete / milestone1Tasks.length) * 100;
+        const milestone2Percent =
+          (milestone2Complete / milestone2Tasks.length) * 100;
+        const milestone3Percent =
+          (milestone3Complete / milestone3Tasks.length) * 100;
+        const overallPercent =
+          (milestone1Percent + milestone2Percent + milestone3Percent) / 3;
+
+        document.getElementById("milestone1-progress").style.width =
+          milestone1Percent + "%";
+        document.getElementById("milestone2-progress").style.width =
+          milestone2Percent + "%";
+        document.getElementById("milestone3-progress").style.width =
+          milestone3Percent + "%";
+        document.getElementById("overall-progress").style.width =
+          overallPercent + "%";
+
+        document.getElementById("milestone1-text").textContent =
+          Math.round(milestone1Percent) + "% completado";
+        document.getElementById("milestone2-text").textContent =
+          Math.round(milestone2Percent) + "% completado";
+        document.getElementById("milestone3-text").textContent =
+          Math.round(milestone3Percent) + "% completado";
+        document.getElementById("progress-text").textContent =
+          Math.round(overallPercent) + "% completado";
+
+        const daysRemaining = calculateDaysRemaining();
+        document.getElementById(
+          "days-remaining"
+        ).textContent = `Días restantes: ${
+          daysRemaining > 0 ? daysRemaining : "Fecha alcanzada"
+        }`;
+      }
+
+      // Toggle week details
+      function toggleWeekDetails(weekNumber) {
+        const details = document.getElementById(`week${weekNumber}-details`);
+        const button = details.previousElementSibling.querySelector("button");
+
+        if (details.classList.contains("hidden")) {
+          details.classList.remove("hidden");
+          button.innerHTML = "Ocultar detalles ▲";
+        } else {
+          details.classList.add("hidden");
+          button.innerHTML = "Ver detalles ▼";
+        }
+      }
+
+      // Save week data
+      function saveWeekData(weekNumber) {
+        const progress = document.getElementById(
+          `week${weekNumber}-progress`
+        ).value;
+        const obstacles = document.getElementById(
+          `week${weekNumber}-obstacles`
+        ).value;
+        const next = document.getElementById(`week${weekNumber}-next`).value;
+
+        weeklyData[weekNumber] = {
+          progress: progress,
+          obstacles: obstacles,
+          next: next,
+          savedAt: new Date().toLocaleString("es-ES"),
+        };
+
+        // Show confirmation
+        const button = event.target;
+        const originalText = button.textContent;
+        button.textContent = "✓ Guardado";
+        button.classList.add("bg-green-600");
+        button.classList.remove("bg-indigo-600");
+
+        setTimeout(() => {
+          button.textContent = originalText;
+          button.classList.remove("bg-green-600");
+          button.classList.add("bg-indigo-600");
+        }, 2000);
+      }
+
+      // Generate summary
+      function generateSummary() {
+        let summaryHTML = '<div class="space-y-4">';
+
+        // Overall progress
+        const overallPercent = Math.round(
+          parseFloat(document.getElementById("overall-progress").style.width) ||
+            0
+        );
+        summaryHTML += `<div class="bg-gray-50 p-4 rounded-lg">
+                <h4 class="font-semibold text-gray-800 mb-2">Progreso General</h4>
+                <p class="text-gray-600">${overallPercent}% completado</p>
+            </div>`;
+
+        // Milestone progress
+        const milestone1Percent = Math.round(
+          parseFloat(
+            document.getElementById("milestone1-progress").style.width
+          ) || 0
+        );
+        const milestone2Percent = Math.round(
+          parseFloat(
+            document.getElementById("milestone2-progress").style.width
+          ) || 0
+        );
+        const milestone3Percent = Math.round(
+          parseFloat(
+            document.getElementById("milestone3-progress").style.width
+          ) || 0
+        );
+
+        summaryHTML += `<div class="bg-blue-50 p-4 rounded-lg">
+                <h4 class="font-semibold text-gray-800 mb-2">Hitos</h4>
+                <p class="text-gray-600">• Propuesta NCL: ${milestone1Percent}% completado</p>
+                <p class="text-gray-600">• Débito Automático: ${milestone2Percent}% completado</p>
+                <p class="text-gray-600">• Convenio Plan Sueldo: ${milestone3Percent}% completado</p>
+            </div>`;
+
+        // Weekly data
+        if (Object.keys(weeklyData).length > 0) {
+          summaryHTML +=
+            '<div class="bg-green-50 p-4 rounded-lg"><h4 class="font-semibold text-gray-800 mb-2">Avances Semanales</h4>';
+          for (let week in weeklyData) {
+            const data = weeklyData[week];
+            summaryHTML += `<div class="mb-3">
+                        <p class="font-medium text-gray-700">Semana ${week}:</p>
+                        <p class="text-sm text-gray-600">Avances: ${
+                          data.progress || "No especificado"
+                        }</p>
+                        <p class="text-sm text-gray-600">Obstáculos: ${
+                          data.obstacles || "Ninguno reportado"
+                        }</p>
+                        <p class="text-sm text-gray-600">Próximos pasos: ${
+                          data.next || "No especificado"
+                        }</p>
+                        <p class="text-xs text-gray-500">Guardado: ${
+                          data.savedAt
+                        }</p>
+                    </div>`;
+          }
+          summaryHTML += "</div>";
+        }
+
+        summaryHTML += "</div>";
+
+        document.getElementById("summary-content").innerHTML = summaryHTML;
+        document.getElementById("summary-modal").classList.remove("hidden");
+        document.getElementById("summary-modal").classList.add("flex");
+      }
+
+      // Close summary modal
+      function closeSummary() {
+        document.getElementById("summary-modal").classList.add("hidden");
+        document.getElementById("summary-modal").classList.remove("flex");
+      }
+
+      // Copy summary to clipboard
+      function copySummary() {
+        const summaryText =
+          document.getElementById("summary-content").innerText;
+        navigator.clipboard.writeText(summaryText).then(() => {
+          alert("Resumen copiado al portapapeles");
+        });
+      }
+
+      // Initialize event listeners
+      document.addEventListener("DOMContentLoaded", function () {
+        // Add event listeners to checkboxes
+        document.querySelectorAll(".milestone-checkbox").forEach((checkbox) => {
+          checkbox.addEventListener("change", updateProgress);
+        });
+
+        // Initial progress update
+        updateProgress();
+      });
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'96b2bd6b102c1fe6',t:'MTc1NDUyNzQwOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
